@@ -60,7 +60,7 @@ function Panel({
   )
 }
 
-function PlatformAnalytics({ tickets }: { tickets: Ticket[] }) {
+function PlatformAnalytics() {
   const platformKPIs = [
     { label: "Tenant Companies", value: "12", sub: "11 Active · Free Tier", icon: Building2, token: "var(--primary)" },
     { label: "Total Platform Users", value: "587", sub: "Aggregated accounts", icon: Users, token: "var(--accent)" },
@@ -210,7 +210,7 @@ export default function Analytics({
   role?: Role
 }) {
   if (role === "platform_admin") {
-    return <PlatformAnalytics tickets={tickets} />
+    return <PlatformAnalytics />
   }
   const byCategory = CATEGORIES.map((c) => ({
     name: c,

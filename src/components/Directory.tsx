@@ -10,7 +10,6 @@ import {
   UserPlus,
   Copy,
   Check,
-  Link as LinkIcon,
   UserX,
   UserCheck,
   Archive,
@@ -31,7 +30,6 @@ import { DEPARTMENTS, STAFF, TICKETS } from "../data"
 import {
   validateFullName,
   validateUserDoesNotExist,
-  validateEmail,
 } from "../utils/validation"
 
 type Kind = "employees" | "it_team" | "departments" | "companies"

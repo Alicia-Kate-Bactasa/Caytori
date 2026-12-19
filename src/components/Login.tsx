@@ -32,10 +32,12 @@ export default function Login({
   const [password, setPassword] = useState("")
   const [confirm, setConfirm] = useState("")
   const [error, setError] = useState("")
+  const [notice, setNotice] = useState("")
   const [help, setHelp] = useState(false)
 
   function submit(e: React.FormEvent) {
     e.preventDefault()
+    setNotice("")
     if (mode === "signup" && !allowSelfReg) {
       return setError(
         "Company self-registration is currently disabled by Caytori Platform Administrators. Please request an invite.",
@@ -54,6 +56,13 @@ export default function Login({
     setError("")
     // Registering a company makes you its IT Lead & Admin; returning users resolve their own role server-side.
     onLogin(mode === "signup" ? "it_head" : "normal_employee")
+  }
+
+  function forgotPassword() {
+    if (!/^\S+@\S+\.\S+$/.test(email.trim()))
+      return setError("Enter your email above first, then click “Forgot password?”.")
+    setError("")
+    setNotice(`If an account exists for ${email.trim()}, a reset link has been sent.`)
   }
 
   const isUp = mode === "signup"
@@ -198,17 +207,10 @@ export default function Login({
           >
             <div className="overflow-hidden">
               <div className="flex items-center justify-between text-xs py-0.5">
-                <label className="flex items-center gap-2 text-muted-foreground cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    defaultChecked
-                    className="accent-[var(--primary)]"
-                  />{" "}
-                  Remember me
-                </label>
                 <button
                   type="button"
-                  className="text-primary transition-opacity hover:opacity-80 cursor-pointer"
+                  onClick={forgotPassword}
+                  className="ml-auto text-primary transition-opacity hover:opacity-80 cursor-pointer"
                 >
                   Forgot password?
                 </button>
@@ -230,6 +232,12 @@ export default function Login({
           {error && (
             <p className="text-sm" style={{ color: "var(--danger)" }}>
               {error}
+            </p>
+          )}
+
+          {notice && (
+            <p className="text-sm text-muted-foreground" role="status">
+              {notice}
             </p>
           )}
 

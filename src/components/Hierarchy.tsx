@@ -1,17 +1,11 @@
 import { useState } from "react"
-import { motion, AnimatePresence } from "motion/react"
+import { motion } from "motion/react"
 import {
-  ShieldCheck,
   UserPlus,
-  Users,
-  Building2,
-  AlertTriangle,
   UserCheck,
-  UserX,
   Edit3,
   Sliders,
   Check,
-  Plus,
   Clock,
   Lock,
   Headphones,
@@ -19,7 +13,6 @@ import {
   Crown,
 } from "lucide-react"
 import {
-  Card,
   Avatar,
   Button,
   Modal,
@@ -28,9 +21,6 @@ import {
   InlineError,
 } from "./primitives"
 import {
-  DEPARTMENTS,
-  STAFF,
-  IT_HIERARCHY_TIERS,
   type EscalationTier,
   type Role,
 } from "../data"
@@ -151,7 +141,7 @@ const INITIAL_DEPT_HEADS: DeptHead[] = [
   { department: "IT", headName: "John Doe", email: "john.doe@abccorp.com" },
 ]
 
-export default function Hierarchy({ role }: { role: Role }) {
+export default function Hierarchy(_props: { role: Role }) {
   const [tab, setTab] = useState<"roles" | "levels" | "departments">("roles")
   const [itRoles, setItRoles] = useState<ITRoleDefinition[]>(INITIAL_IT_ROLES)
   const [levels, setLevels] = useState<LevelConfig[]>(INITIAL_LEVELS)
