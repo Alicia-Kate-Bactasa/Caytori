@@ -18,7 +18,7 @@ import {
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import { Button, Card, Avatar, Logo } from "./primitives"
-import { FAQS, IT_WORKFLOW_STEPS, type Role } from "../data"
+import { FAQS, type Role } from "../data"
 
 export const DEMO_KEY = "ishieSoGwapa"
 
@@ -81,13 +81,6 @@ const features = [
     title: "Full history retained",
     body: "Comments, attachments, and activity logs stay with every ticket, even after closure.",
   },
-]
-
-const lifecycle = [
-  { step: "Open", desc: "Employee submits an issue" },
-  { step: "In Progress", desc: "IT Staff picks it up" },
-  { step: "Resolved", desc: "Fix applied & noted" },
-  { step: "Closed", desc: "Employee confirms" },
 ]
 
 export default function Landing({

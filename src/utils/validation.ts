@@ -1,7 +1,5 @@
 // Caytori Business Process Validation Engine & Boundary Shield
 
-import { DEPARTMENTS, STAFF } from "../data"
-
 export interface ValidationResult {
   valid: boolean
   error?: string
