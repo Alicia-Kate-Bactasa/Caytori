@@ -8,4 +8,5 @@ Markdown notes tracking what changed and where the project stands.
 - Keep each note short: what was done, what's next, open issues.
 
 ## Index
+- [2026-12-19 Tickets schema and API](2026-12-19-tickets-schema-api.md)
 - [2026-12-19 Functionality cleanup](2026-12-19-functionality-cleanup.md)
