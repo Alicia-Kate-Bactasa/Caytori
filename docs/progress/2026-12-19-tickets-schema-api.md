@@ -13,3 +13,7 @@
 
 ## Blockers / open issues
 - Schema not yet applied; endpoints untested against a live DB (build only).
+
+## Update
+- Added `src/lib/api.ts`, a typed client for the tickets API (`VITE_API_URL`, default `http://localhost:5154`). Not yet used by the UI.
+- Schema apply to Neon was blocked by the auto-mode check; it still needs to be run (the DB was empty when checked). Command: `node` script reading `DATABASE_URL` from `.env.local` and running `database/001_tickets_schema.sql`.
